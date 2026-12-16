@@ -2,9 +2,10 @@
  * AgriCare Scan History Page — MySQL-backed listing, filtering, sorting, and deletion
  */
 (function () {
-    let viewMode = 'table';
+    let viewMode = (typeof window !== 'undefined' && window.innerWidth <= 768) ? 'grid' : 'table';
     let scans = [];
     let debounceTimer = null;
+    let pendingDeleteId = null;
 
     document.addEventListener('DOMContentLoaded', () => {
         const searchEl = document.getElementById('history-search');
@@ -12,6 +13,32 @@
         const sortEl = document.getElementById('history-sort');
         const gridBtn = document.getElementById('view-grid-btn');
         const tableBtn = document.getElementById('view-table-btn');
+
+        if (viewMode === 'grid') {
+            gridBtn.className = 'btn btn-primary btn-sm';
+            tableBtn.className = 'btn btn-glass btn-sm';
+        }
+
+        const deleteModal = document.getElementById('delete-confirm-modal');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+        if (deleteModal && cancelDeleteBtn && confirmDeleteBtn) {
+            const closeDeleteModal = () => {
+                deleteModal.classList.remove('open');
+                pendingDeleteId = null;
+            };
+            cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+            deleteModal.addEventListener('click', (e) => {
+                if (e.target === deleteModal) closeDeleteModal();
+            });
+            confirmDeleteBtn.addEventListener('click', () => {
+                if (pendingDeleteId !== null) {
+                    const idToDelete = pendingDeleteId;
+                    closeDeleteModal();
+                    executeDeleteScan(idToDelete);
+                }
+            });
+        }
 
         const refresh = () => loadHistory(cropEl.value, searchEl.value, sortEl.value);
 
@@ -157,8 +184,19 @@
         window.AgriCare.refreshIcons();
     }
 
-    async function deleteScan(id) {
+    function deleteScan(id) {
+        const deleteModal = document.getElementById('delete-confirm-modal');
+        if (deleteModal) {
+            pendingDeleteId = id;
+            deleteModal.classList.add('open');
+            window.AgriCare.refreshIcons();
+            return;
+        }
         if (!confirm(window.AgriCare.t('history.confirmDelete'))) return;
+        executeDeleteScan(id);
+    }
+
+    async function executeDeleteScan(id) {
         const alertEl = document.getElementById('history-alert');
         try {
             const res = await fetch(`api/history/${encodeURIComponent(id)}`, {
