@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: agricare
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: AGRICARE_DB_URL
+        sync: false
+      - key: AGRICARE_DB_USER
+        sync: false
+      - key: AGRICARE_DB_PASSWORD
+        sync: false
+      - key: AGRICARE_GOOGLE_CLIENT_ID
+        sync: false

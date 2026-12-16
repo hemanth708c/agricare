@@ -1,0 +1,9 @@
+# Copy this file to config/db.properties (or set environment variables)
+# Environment variables take precedence:
+#   AGRICARE_DB_URL
+#   AGRICARE_DB_USER
+#   AGRICARE_DB_PASSWORD
+
+db.url=jdbc:mysql://localhost:3306/agricare?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=agricare_app
+db.password=CHANGE_ME_LOCAL_PASSWORD

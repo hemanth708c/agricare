@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare — Healthy Crops. Smarter Farming.</title>
+    <meta name="description" content="Detect plant leaf diseases early, understand your crops better, and discover responsible treatment guidance with AgriCare.">
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261215b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">
+                        <i data-lucide="sparkles" width="14" height="14"></i>
+                        <span data-i18n="home.eyebrow">AI-Assisted Plant Health Screening</span>
+                    </span>
+                    <h1 class="hero-title">
+                        <span data-i18n="home.heroTitle1">Healthy Crops.</span><br>
+                        <span class="gradient-text" data-i18n="home.heroTitle2">Smarter Farming.</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="home.heroSubtitle">
+                        Detect plant diseases early, understand your crops better, and discover smarter ways to protect your harvest with AgriCare.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="detect.html" class="btn btn-primary">
+                            <i data-lucide="scan-line" width="18" height="18"></i>
+                            <span data-i18n="home.ctaAnalyze">Analyze Your Leaf</span>
+                        </a>
+                        <a href="explore.html" class="btn btn-glass">
+                            <i data-lucide="book-open" width="18" height="18"></i>
+                            <span data-i18n="home.ctaExplore">Explore Diseases</span>
+                        </a>
+                    </div>
+                    <div class="hero-trust-row">
+                        <span class="hero-trust-item">
+                            <i data-lucide="cpu" width="16" height="16"></i>
+                            <span data-i18n="home.trust1">ONNX Runtime Java Inference</span>
+                        </span>
+                        <span class="hero-trust-item">
+                            <i data-lucide="shield-check" width="16" height="16"></i>
+                            <span data-i18n="home.trust2">Confidence &amp; Uncertainty Guards</span>
+                        </span>
+                        <span class="hero-trust-item">
+                            <i data-lucide="database" width="16" height="16"></i>
+                            <span data-i18n="home.trust3">Persistent Scan History</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="hero-visual-wrapper hover-lift">
+                    <canvas id="hero-3d-canvas" aria-label="Interactive 3D botanical leaf model"></canvas>
+
+                    <div class="floating-glass-pill pill-top">
+                        <div class="pill-icon">
+                            <i data-lucide="leaf" width="18" height="18"></i>
+                        </div>
+                        <div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;" data-i18n="home.pill1Label">MODEL COVERAGE</div>
+                            <div style="font-size:0.95rem;font-weight:800;" data-i18n="home.pill1Value">38 PlantVillage Classes</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-glass-pill pill-bottom">
+                        <div class="pill-icon">
+                            <i data-lucide="activity" width="18" height="18"></i>
+                        </div>
+                        <div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;" data-i18n="home.pill2Label">SCREENING ENGINE</div>
+                            <div id="hero-engine-status" style="font-size:0.92rem;font-weight:800;" data-i18n="home.pill2Active">MobileNetV2 ONNX Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- A. HOW IT WORKS -->
+        <section class="section" id="how-it-works">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow" data-i18n="home.howEyebrow">Simple Workflow</span>
+                    <h2 class="section-title" data-i18n="home.howTitle">From Leaf Photo to Actionable Care</h2>
+                    <p class="section-subtitle" data-i18n="home.howSubtitle">Four clear steps designed for farmers, students, and agricultural researchers.</p>
+                </div>
+
+                <div class="grid-4">
+                    <article class="glass-card interactive step-card reveal">
+                        <div class="step-number">1</div>
+                        <h3 class="card-title" data-i18n="home.step1Title">Upload a leaf image</h3>
+                        <p class="card-text" data-i18n="home.step1Desc">Drag and drop a leaf photo or capture one directly from your mobile or laptop camera.</p>
+                    </article>
+
+                    <article class="glass-card interactive step-card reveal">
+                        <div class="step-number">2</div>
+                        <h3 class="card-title" data-i18n="home.step2Title">AI analyzes the image</h3>
+                        <p class="card-text" data-i18n="home.step2Desc">Our Java backend validates, crops, and normalizes the leaf before running ONNX Runtime classification.</p>
+                    </article>
+
+                    <article class="glass-card interactive step-card reveal">
+                        <div class="step-number">3</div>
+                        <h3 class="card-title" data-i18n="home.step3Title">Discover possible disease</h3>
+                        <p class="card-text" data-i18n="home.step3Desc">View predicted crop health, model confidence score, top candidate classes, and uncertainty alerts.</p>
+                    </article>
+
+                    <article class="glass-card interactive step-card reveal">
+                        <div class="step-number">4</div>
+                        <h3 class="card-title" data-i18n="home.step4Title">Get recommended solutions</h3>
+                        <p class="card-text" data-i18n="home.step4Desc">Review observed symptoms, practical treatments, prevention practices, and when to consult an expert.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. FEATURES SECTION -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow" data-i18n="home.featEyebrow">Core Capabilities</span>
+                    <h2 class="section-title" data-i18n="home.featTitle">Built for Accuracy, Clarity, and Responsibility</h2>
+                    <p class="section-subtitle" data-i18n="home.featSubtitle">Every feature pairs real machine learning inference with transparent agricultural guidance.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="glass-card interactive feature-card reveal">
+                        <div class="feature-icon"><i data-lucide="scan-eye" width="24" height="24"></i></div>
+                        <h3 class="card-title" data-i18n="home.feat1Title">AI Leaf Detection</h3>
+                        <p class="card-text" data-i18n="home.feat1Desc">Pure-Java MobileNetV2 ONNX inference with binary image validation and low-confidence safety thresholds.</p>
+                    </article>
+
+                    <article class="glass-card interactive feature-card reveal">
+                        <div class="feature-icon"><i data-lucide="microscope" width="24" height="24"></i></div>
+                        <h3 class="card-title" data-i18n="home.feat2Title">Disease Identification</h3>
+                        <p class="card-text" data-i18n="home.feat2Desc">Distinguishes healthy foliage from common fungal, bacterial, oomycete, and viral conditions across crops.</p>
+                    </article>
+
+                    <article class="glass-card interactive feature-card reveal">
+                        <div class="feature-icon"><i data-lucide="heart-handshake" width="24" height="24"></i></div>
+                        <h3 class="card-title" data-i18n="home.feat3Title">Treatment Recommendations</h3>
+                        <p class="card-text" data-i18n="home.feat3Desc">Practical cultural interventions and responsible guidance advising locally approved products per label instructions.</p>
+                    </article>
+
+                    <article class="glass-card interactive feature-card reveal">
+                        <div class="feature-icon"><i data-lucide="shield-alert" width="24" height="24"></i></div>
+                        <h3 class="card-title" data-i18n="home.feat4Title">Prevention Guidance</h3>
+                        <p class="card-text" data-i18n="home.feat4Desc">Actionable rotation, irrigation, spacing, and orchard sanitation habits to reduce recurring outbreaks.</p>
+                    </article>
+
+                    <article class="glass-card interactive feature-card reveal">
+                        <div class="feature-icon"><i data-lucide="history" width="24" height="24"></i></div>
+                        <h3 class="card-title" data-i18n="home.feat5Title">Scan History</h3>
+                        <p class="card-text" data-i18n="home.feat5Desc">Persistent MySQL scan logs scoped safely to your session or account, complete with crop filters and sorting.</p>
+                    </article>
+
+                    <article class="glass-card interactive feature-card reveal">
+                        <div class="feature-icon"><i data-lucide="bar-chart-3" width="24" height="24"></i></div>
+                        <h3 class="card-title" data-i18n="home.feat6Title">Crop Health Insights</h3>
+                        <p class="card-text" data-i18n="home.feat6Desc">Top-3 prediction probabilities and clear visual status indicators help avoid misleading guesswork.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. SUPPORTED CROPS -->
+        <section class="section" id="supported-crops">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow" data-i18n="home.cropsEyebrow">Supported Crops</span>
+                    <h2 class="section-title" data-i18n="home.cropsTitle">Primary Crops Covered by AgriCare</h2>
+                    <p class="section-subtitle" data-i18n="home.cropsSubtitle">Click any crop to browse its cataloged diseases, symptoms, and prevention guides.</p>
+                </div>
+
+                <div class="grid-3">
+                    <a href="explore.html?crop=Tomato" class="glass-card interactive crop-card reveal">
+                        <div class="crop-img-wrap">
+                            <img src="assets/images/crops/tomato.png" alt="Healthy tomato foliage and fruit" decoding="async" loading="lazy">
+                        </div>
+                        <div class="crop-card-body">
+                            <span class="crop-badge" data-i18n="home.cropTomatoBadge">10 Classes</span>
+                            <h3 class="card-title" data-i18n-crop="Tomato">Tomato</h3>
+                            <p class="card-text" data-i18n="home.cropTomatoDesc">Early &amp; Late Blight, Bacterial Spot, Leaf Mold, Septoria Leaf Spot, Viruses &amp; Healthy.</p>
+                        </div>
+                    </a>
+
+                    <a href="explore.html?crop=Potato" class="glass-card interactive crop-card reveal">
+                        <div class="crop-img-wrap">
+                            <img src="assets/images/crops/potato.png?v=20261215c" alt="Potato plant foliage" decoding="async" loading="lazy">
+                        </div>
+                        <div class="crop-card-body">
+                            <span class="crop-badge" data-i18n="home.cropPotatoBadge">3 Classes</span>
+                            <h3 class="card-title" data-i18n-crop="Potato">Potato</h3>
+                            <p class="card-text" data-i18n="home.cropPotatoDesc">Early Blight, Late Blight, and Healthy foliage screening.</p>
+                        </div>
+                    </a>
+
+                    <a href="explore.html?crop=Apple" class="glass-card interactive crop-card reveal">
+                        <div class="crop-img-wrap">
+                            <img src="assets/images/crops/apple.png" alt="Apple orchard leaves and fruit" decoding="async" loading="lazy">
+                        </div>
+                        <div class="crop-card-body">
+                            <span class="crop-badge" data-i18n="home.cropAppleBadge">4 Classes</span>
+                            <h3 class="card-title" data-i18n-crop="Apple">Apple</h3>
+                            <p class="card-text" data-i18n="home.cropAppleDesc">Apple Scab, Black Rot, Cedar Apple Rust, and Healthy foliage.</p>
+                        </div>
+                    </a>
+
+                    <a href="explore.html?crop=Grape" class="glass-card interactive crop-card reveal">
+                        <div class="crop-img-wrap">
+                            <img src="assets/images/crops/grape.png" alt="Grapevine leaves and clusters" decoding="async" loading="lazy">
+                        </div>
+                        <div class="crop-card-body">
+                            <span class="crop-badge" data-i18n="home.cropGrapeBadge">4 Classes</span>
+                            <h3 class="card-title" data-i18n-crop="Grape">Grape</h3>
+                            <p class="card-text" data-i18n="home.cropGrapeDesc">Black Rot, Esca (Black Measles), Leaf Blight, and Healthy vines.</p>
+                        </div>
+                    </a>
+
+                    <a href="explore.html?crop=Corn" class="glass-card interactive crop-card reveal">
+                        <div class="crop-img-wrap">
+                            <img src="assets/images/crops/corn.png?v=20261215c" alt="Corn maize leaves" decoding="async" loading="lazy">
+                        </div>
+                        <div class="crop-card-body">
+                            <span class="crop-badge" data-i18n="home.cropCornBadge">4 Classes</span>
+                            <h3 class="card-title" data-i18n-crop="Corn">Corn</h3>
+                            <p class="card-text" data-i18n="home.cropCornDesc">Common Rust, Northern Leaf Blight, Gray Leaf Spot, and Healthy maize.</p>
+                        </div>
+                    </a>
+
+                    <a href="explore.html?crop=Pepper" class="glass-card interactive crop-card reveal">
+                        <div class="crop-img-wrap">
+                            <img src="assets/images/crops/pepper.png" alt="Bell pepper plant leaves" decoding="async" loading="lazy">
+                        </div>
+                        <div class="crop-card-body">
+                            <span class="crop-badge" data-i18n="home.cropPepperBadge">2 Classes</span>
+                            <h3 class="card-title" data-i18n-crop="Pepper">Pepper</h3>
+                            <p class="card-text" data-i18n="home.cropPepperDesc">Bacterial Spot identification and Healthy Bell Pepper screening.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. STATISTICS SECTION -->
+        <section class="section">
+            <div class="container">
+                <div class="dark-botanical-band reveal">
+                    <div class="section-header" style="margin-bottom:2.5rem;">
+                        <span class="eyebrow" style="background:rgba(140,203,128,0.18);color:#A8E69D;border-color:rgba(140,203,128,0.3);" data-i18n="home.statsEyebrow">
+                            Live System Metrics
+                        </span>
+                        <h2 class="section-title" style="color:#FFFFFF;" data-i18n="home.statsTitle">Transparent Application Telemetry</h2>
+                        <p class="section-subtitle" data-i18n="home.statsSubtitle">
+                            Real figures queried directly from the AgriCare Java backend, ONNX model configuration, and MySQL database.
+                        </p>
+                    </div>
+
+                    <div class="grid-4">
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-model-classes" data-target="38">38</div>
+                            <div class="stat-label" data-i18n="home.stat1Label">PlantVillage ONNX Classes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-primary-crops" data-target="6">6</div>
+                            <div class="stat-label" data-i18n="home.stat2Label">Primary Featured Crops</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-db-diseases" data-target="0">—</div>
+                            <div class="stat-label" data-i18n="home.stat3Label">Cataloged Diseases in MySQL</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-scans" data-target="0">—</div>
+                            <div class="stat-label" data-i18n="home.stat4Label">Leaf Scans Recorded</div>
+                        </div>
+                    </div>
+
+                    <p id="stat-system-note" style="margin-top:1.5rem;text-align:center;font-size:0.86rem;color:rgba(236,253,245,0.72);" data-i18n="home.statsChecking">
+                        Checking backend engine and database status...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- E. FINAL CTA -->
+        <section class="section" style="padding-top:1.5rem;">
+            <div class="container">
+                <div class="glass-card interactive reveal" style="padding:3.5rem 2rem;text-align:center;">
+                    <span class="eyebrow" data-i18n="home.finalEyebrow">Ready to Begin</span>
+                    <h2 class="section-title" style="margin-bottom:0.85rem;" data-i18n="home.finalTitle">Give Your Crops a Healthier Future.</h2>
+                    <p class="section-subtitle" style="max-width:560px;margin:0 auto 2rem;" data-i18n="home.finalSubtitle">
+                        Upload a clear leaf photograph in seconds and receive structured, responsible agricultural guidance.
+                    </p>
+                    <a href="detect.html" class="btn btn-primary">
+                        <i data-lucide="camera" width="18" height="18"></i>
+                        <span data-i18n="home.finalCta">Start Your First Scan</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/i18n.js?v=20261215b"></script>
+    <script src="assets/js/common.js?v=20261215b"></script>
+    <script src="assets/js/hero3d.js?v=20261215b"></script>
+    <script src="assets/js/home.js?v=20261215b"></script>
+</body>
+</html>

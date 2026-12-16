@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results — AgriCare</title>
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261215b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container" style="padding-top:2.5rem;padding-bottom:4rem;">
+        <div id="results-alert" style="display:none;" role="alert"></div>
+
+        <div id="results-empty" class="glass-card" style="display:none;padding:3rem;text-align:center;">
+            <h1 style="margin-bottom:0.65rem;" data-i18n="results.emptyTitle">No Scan Selected</h1>
+            <p class="card-text" style="margin-bottom:1.5rem;" data-i18n="results.emptyDesc">Upload a leaf photograph or open a previous scan from your history to view detailed results.</p>
+            <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+                <a href="detect.html" class="btn btn-primary" data-i18n="home.ctaAnalyze">Analyze Your Leaf</a>
+                <a href="history.html" class="btn btn-glass" data-i18n="results.viewHistory">View Scan History</a>
+            </div>
+        </div>
+
+        <div id="results-content" style="display:none;">
+            <!-- Top Summary Grid: Image + Prediction Overview -->
+            <div class="grid-2" style="align-items:stretch;margin-bottom:2rem;">
+                <article class="glass-card" style="padding:1.4rem;display:flex;flex-direction:column;">
+                    <div style="border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;background:var(--bg-subtle);">
+                        <img id="res-image" src="" alt="Analyzed leaf photograph" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.86rem;color:var(--text-muted);">
+                        <span id="res-crop-selected">Selected Crop: —</span>
+                        <span id="res-db-badge"></span>
+                    </div>
+                </article>
+
+                <article class="glass-card" style="padding:2rem;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+                            <span id="res-status-badge"></span>
+                            <span id="res-crop-pill" class="crop-badge" style="margin-bottom:0;">Crop: —</span>
+                        </div>
+
+                        <h1 id="res-disease-name" style="font-size:clamp(1.7rem,3vw,2.35rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.55rem;">—</h1>
+                        <p id="res-message" class="card-text" style="font-size:1rem;margin-bottom:1.5rem;">—</p>
+
+                        <div style="margin-bottom:1.4rem;">
+                            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.92rem;margin-bottom:0.45rem;">
+                                <span data-i18n="results.confLabel">Model Prediction Confidence</span>
+                                <span id="res-confidence-text">0%</span>
+                            </div>
+                            <div class="confidence-track">
+                                <div id="res-confidence-bar" class="confidence-fill" style="width:0%;"></div>
+                            </div>
+                            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.45rem;" data-i18n="results.confNote">
+                                Confidence reflects neural network probability across 38 classes, not a confirmed agronomic diagnosis.
+                            </p>
+                        </div>
+
+                        <div id="res-top-candidates" style="margin-bottom:1.25rem;">
+                            <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:0.5rem;" data-i18n="results.topCandidates">
+                                Top Model Candidates
+                            </div>
+                            <div id="res-candidates-list" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;padding-top:1rem;border-top:1px solid var(--border-glass);">
+                        <a href="detect.html" class="btn btn-primary btn-sm">
+                            <i data-lucide="camera" width="16" height="16"></i>
+                            <span data-i18n="results.analyzeAnother">Analyze Another Image</span>
+                        </a>
+                        <a id="res-explore-link" href="explore.html" class="btn btn-glass btn-sm">
+                            <i data-lucide="book-open" width="16" height="16"></i>
+                            <span data-i18n="results.viewDetails">View Disease Details</span>
+                        </a>
+                        <a href="history.html" class="btn btn-glass btn-sm">
+                            <i data-lucide="history" width="16" height="16"></i>
+                            <span data-i18n="results.viewHistory">View Scan History</span>
+                        </a>
+                        <a href="index.html" class="btn btn-glass btn-sm">
+                            <i data-lucide="home" width="16" height="16"></i>
+                            <span data-i18n="results.backHome">Back to Home</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Low Confidence Warning Banner -->
+            <div id="res-low-conf-banner" class="alert-banner warning" style="display:none;">
+                <i data-lucide="alert-triangle" width="22" height="22"></i>
+                <div>
+                    <strong data-i18n="results.lowConfTitle">Low Confidence / Unclear Input:</strong>
+                    <span data-i18n="results.lowConfMsg">We couldn't confidently identify this leaf. Please upload a clearer image taken in bright natural light with a single leaf centered in frame.</span>
+                </div>
+            </div>
+
+            <!-- Disease Details Glass Panels -->
+            <div id="res-details-grid" class="grid-2">
+                <article class="glass-card interactive" style="padding:1.75rem;">
+                    <div class="feature-icon"><i data-lucide="file-text" width="22" height="22"></i></div>
+                    <h2 class="card-title" data-i18n="results.descTitle">Disease Description</h2>
+                    <p id="res-description" class="card-text"></p>
+                </article>
+
+                <article class="glass-card interactive" style="padding:1.75rem;">
+                    <div class="feature-icon"><i data-lucide="eye" width="22" height="22"></i></div>
+                    <h2 class="card-title" data-i18n="results.symptomsTitle">Observed Symptoms</h2>
+                    <p id="res-symptoms" class="card-text"></p>
+                </article>
+
+                <article class="glass-card interactive" style="padding:1.75rem;">
+                    <div class="feature-icon"><i data-lucide="bug" width="22" height="22"></i></div>
+                    <h2 class="card-title" data-i18n="results.causesTitle">Possible Causes</h2>
+                    <p id="res-causes" class="card-text"></p>
+                </article>
+
+                <article class="glass-card interactive" style="padding:1.75rem;">
+                    <div class="feature-icon"><i data-lucide="heart-pulse" width="22" height="22"></i></div>
+                    <h2 class="card-title" data-i18n="results.treatmentTitle">Recommended Actions</h2>
+                    <p id="res-treatment" class="card-text"></p>
+                </article>
+
+                <article class="glass-card interactive" style="padding:1.75rem;">
+                    <div class="feature-icon"><i data-lucide="shield-check" width="22" height="22"></i></div>
+                    <h2 class="card-title" data-i18n="results.preventionTitle">Prevention Tips</h2>
+                    <p id="res-prevention" class="card-text"></p>
+                </article>
+
+                <article class="glass-card interactive" style="padding:1.75rem;">
+                    <div class="feature-icon"><i data-lucide="user-check" width="22" height="22"></i></div>
+                    <h2 class="card-title" data-i18n="results.expertTitle">When to Consult an Agricultural Expert</h2>
+                    <p id="res-expert" class="card-text"></p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/i18n.js?v=20261215b"></script>
+    <script src="assets/js/common.js?v=20261215b"></script>
+    <script src="assets/js/results.js?v=20261215b"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — AgriCare</title>
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261215b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container" style="padding-bottom:4rem;">
+        <section class="page-hero">
+            <span class="eyebrow">
+                <i data-lucide="sprout" width="14" height="14"></i>
+                <span data-i18n="about.eyebrow">Project Overview</span>
+            </span>
+            <h1 data-i18n="about.title">About AgriCare</h1>
+            <p data-i18n="about.subtitle">Bridging practical computer vision and clean Java engineering to help growers screen plant leaf diseases early.</p>
+        </section>
+
+        <!-- Hero Agriculture Visual Card -->
+        <section class="glass-card reveal" style="overflow:hidden;margin-bottom:2.5rem;">
+            <div class="grid-2" style="gap:0;align-items:stretch;">
+                <div style="min-height:320px;overflow:hidden;">
+                    <img src="assets/images/about-greenhouse.png" alt="Modern smart agriculture greenhouse crops" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div style="padding:2.5rem;display:flex;flex-direction:column;justify-content:center;">
+                    <span class="crop-badge" data-i18n="about.whyBadge">Why Early Detection Matters</span>
+                    <h2 style="font-size:1.75rem;margin-bottom:0.85rem;" data-i18n="about.whyTitle">Protecting Harvests Before Symptoms Spread</h2>
+                    <p class="card-text" style="margin-bottom:1rem;" data-i18n="about.whyP1">
+                        Foliar fungal, bacterial, and oomycete pathogens such as Late Blight and Bacterial Spot can spread across fields within days when humidity rises. Early leaf screening gives farmers and students a rapid starting point to isolate affected plants, improve airflow, and consult local agricultural specialists before severe yield loss occurs.
+                    </p>
+                    <p class="card-text" data-i18n="about.whyP2">
+                        AgriCare runs completely on a standard Java 17 + Apache Tomcat 10.1 + MySQL + ONNX Runtime Java stack with no runtime Python dependency.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack & Objectives -->
+        <section class="grid-2" style="margin-bottom:2.5rem;">
+            <article class="glass-card interactive reveal" style="padding:2rem;">
+                <div class="feature-icon"><i data-lucide="layers" width="22" height="22"></i></div>
+                <h2 class="card-title" data-i18n="about.archTitle">System Architecture &amp; Technologies</h2>
+                <ul style="padding-left:1.25rem;color:var(--text-secondary);display:grid;gap:0.45rem;font-size:0.95rem;">
+                    <li data-i18n="about.arch1">Backend: Java 17, Jakarta Servlets (Tomcat 10.1), JDBC with PreparedStatements, Maven WAR packaging.</li>
+                    <li data-i18n="about.arch2">Machine Learning: ONNX Runtime Java running pretrained mobilenet_v2_1.0_224 fine-tuned on the 38-class PlantVillage dataset.</li>
+                    <li data-i18n="about.arch3">Image Pipeline: TwelveMonkeys WEBP/ImageIO decoding, shortest-edge resize to 256px, 224&times;224 center crop, RGB normalization (x/255 - 0.5)/0.5.</li>
+                    <li data-i18n="about.arch4">Database: MySQL 8+ storing disease knowledge, user accounts, contact inquiries, and session-scoped scan history.</li>
+                    <li data-i18n="about.arch5">Frontend: Semantic HTML5, Glassmorphism CSS3 (Light &amp; Dark themes), ES6 JavaScript, Three.js, GSAP, and Lucide icons.</li>
+                </ul>
+            </article>
+
+            <article class="glass-card interactive reveal" style="padding:2rem;">
+                <div class="feature-icon"><i data-lucide="target" width="22" height="22"></i></div>
+                <h2 class="card-title" data-i18n="about.objTitle">Engineering Objectives</h2>
+                <ul style="padding-left:1.25rem;color:var(--text-secondary);display:grid;gap:0.45rem;font-size:0.95rem;">
+                    <li data-i18n="about.obj1">Deliver real, verifiable neural network inference without fabricated predictions or hardcoded mock outcomes.</li>
+                    <li data-i18n="about.obj2">Enforce secure upload handling: 10 MB size limit, binary magic-byte inspection, UUID filenames, and isolated storage outside webapp/.</li>
+                    <li data-i18n="about.obj3">Provide responsible agricultural treatment practices that avoid inventing chemical dosages and defer to locally approved labels.</li>
+                    <li data-i18n="about.obj4">Support transparent uncertainty handling whenever an image is blurry, blank, or below confidence thresholds.</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Limitations Section -->
+        <section id="limitations" class="glass-card reveal" style="padding:2.2rem;">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:1rem;">
+                <div class="feature-icon" style="margin-bottom:0;"><i data-lucide="alert-triangle" width="22" height="22"></i></div>
+                <h2 style="font-size:1.55rem;" data-i18n="about.limTitle">Limitations of Image-Based Plant Diagnosis</h2>
+            </div>
+            <div class="grid-3" style="gap:1.25rem;">
+                <div>
+                    <h3 style="font-size:1rem;margin-bottom:0.35rem;" data-i18n="about.lim1Title">Controlled Training Conditions</h3>
+                    <p class="card-text" data-i18n="about.lim1Desc">The PlantVillage reference dataset consists primarily of single detached leaves photographed against uniform backgrounds. Complex field lighting, shadows, or overlapping foliage can lower confidence.</p>
+                </div>
+                <div>
+                    <h3 style="font-size:1rem;margin-bottom:0.35rem;" data-i18n="about.lim2Title">Overlapping Visual Symptoms</h3>
+                    <p class="card-text" data-i18n="about.lim2Desc">Nutrient deficiencies, herbicide drift, insect feeding, and early fungal lesions can look nearly identical on a photograph without microscopic or lab testing.</p>
+                </div>
+                <div>
+                    <h3 style="font-size:1rem;margin-bottom:0.35rem;" data-i18n="about.lim3Title">Not a Definitive Diagnosis</h3>
+                    <p class="card-text" data-i18n="about.lim3Desc">Model confidence scores represent softmax probability across 38 known classes. Always confirm severe outbreaks with a local agricultural extension officer before applying treatments.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/i18n.js?v=20261215b"></script>
+    <script src="assets/js/common.js?v=20261215b"></script>
+</body>
+</html>

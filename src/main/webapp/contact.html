@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — AgriCare</title>
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261215b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container" style="padding-bottom:4rem;">
+        <section class="page-hero">
+            <span class="eyebrow">
+                <i data-lucide="mail" width="14" height="14"></i>
+                <span data-i18n="contact.eyebrow">Get In Touch</span>
+            </span>
+            <h1 data-i18n="contact.title">Contact &amp; Feedback</h1>
+            <p data-i18n="contact.subtitle">Have questions about crop coverage, model behavior, or academic demonstrations? Submit a message directly to our MySQL inquiry log.</p>
+        </section>
+
+        <div class="grid-2" style="max-width:960px;margin-inline:auto;align-items:start;">
+            <section class="glass-card" style="padding:2rem;">
+                <h2 style="font-size:1.35rem;margin-bottom:1.1rem;" data-i18n="contact.formTitle">Send an Inquiry</h2>
+                <div id="contact-alert" style="display:none;" role="alert"></div>
+
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-name" data-i18n="contact.nameLabel">Full Name</label>
+                        <input id="contact-name" name="name" type="text" class="form-control" required minlength="2" maxlength="120" data-i18n-placeholder="contact.namePh" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contact-email" data-i18n="contact.emailLabel">Email Address</label>
+                        <input id="contact-email" name="email" type="email" class="form-control" required maxlength="160" data-i18n-placeholder="contact.emailPh" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contact-subject" data-i18n="contact.subjectLabel">Subject</label>
+                        <input id="contact-subject" name="subject" type="text" class="form-control" required minlength="3" maxlength="200" data-i18n-placeholder="contact.subjectPh" placeholder="e.g., Question about Tomato Late Blight">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contact-message" data-i18n="contact.msgLabel">Message</label>
+                        <textarea id="contact-message" name="message" rows="5" class="form-control" required minlength="10" maxlength="4000" data-i18n-placeholder="contact.msgPh" placeholder="Describe your question or feedback..."></textarea>
+                    </div>
+
+                    <button id="contact-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">
+                        <i data-lucide="send" width="17" height="17"></i>
+                        <span data-i18n="contact.submitBtn">Submit Message</span>
+                    </button>
+                </form>
+            </section>
+
+            <aside class="glass-card" style="padding:2rem;display:grid;gap:1.4rem;">
+                <div>
+                    <div class="feature-icon"><i data-lucide="database" width="22" height="22"></i></div>
+                    <h3 class="card-title" data-i18n="contact.dbTitle">Direct Database Persistence</h3>
+                    <p class="card-text" data-i18n="contact.dbDesc">Messages are validated on the Java backend and stored securely inside the MySQL contact_messages table. No automated outbound email server is configured in local development mode.</p>
+                </div>
+                <div>
+                    <div class="feature-icon"><i data-lucide="graduation-cap" width="22" height="22"></i></div>
+                    <h3 class="card-title" data-i18n="contact.guideTitle">Academic &amp; Field Guidance</h3>
+                    <p class="card-text" data-i18n="contact.guideDesc">For urgent field crop emergencies, always contact your regional agricultural extension office or certified plant diagnostic clinic rather than waiting on online forms.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/i18n.js?v=20261215b"></script>
+    <script src="assets/js/common.js?v=20261215b"></script>
+    <script src="assets/js/contact.js?v=20261215b"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Diseases — AgriCare</title>
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261215b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container" style="padding-bottom:4rem;">
+        <section class="page-hero">
+            <span class="eyebrow">
+                <i data-lucide="book-open" width="14" height="14"></i>
+                <span data-i18n="explore.eyebrow">Plant Pathology Reference</span>
+            </span>
+            <h1 data-i18n="explore.title">Explore Plant Diseases</h1>
+            <p data-i18n="explore.subtitle">Search symptoms, causes, responsible treatment practices, and prevention techniques across all supported PlantVillage crops.</p>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="glass-card" style="padding:1.4rem;margin-bottom:2rem;">
+            <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1rem;">
+                <div>
+                    <label class="form-label" for="explore-search" data-i18n="explore.searchLabel">Search Disease or Symptom</label>
+                    <input id="explore-search" type="search" class="form-control" data-i18n-placeholder="explore.searchPlaceholder" placeholder="Search e.g. Blight, Rust, concentric rings...">
+                </div>
+                <div>
+                    <label class="form-label" for="explore-crop" data-i18n="explore.cropLabel">Filter by Crop</label>
+                    <select id="explore-crop" class="form-control">
+                        <option value="ALL" data-i18n="explore.allCrops">All Crops</option>
+                        <option value="Tomato" data-i18n-crop="Tomato">Tomato</option>
+                        <option value="Potato" data-i18n-crop="Potato">Potato</option>
+                        <option value="Apple" data-i18n-crop="Apple">Apple</option>
+                        <option value="Grape" data-i18n-crop="Grape">Grape</option>
+                        <option value="Corn" data-i18n-crop="Corn">Corn</option>
+                        <option value="Pepper" data-i18n-crop="Pepper">Pepper</option>
+                        <option value="Cherry" data-i18n-crop="Cherry">Cherry</option>
+                        <option value="Peach" data-i18n-crop="Peach">Peach</option>
+                        <option value="Strawberry" data-i18n-crop="Strawberry">Strawberry</option>
+                        <option value="Orange" data-i18n-crop="Orange">Orange</option>
+                        <option value="Squash" data-i18n-crop="Squash">Squash</option>
+                        <option value="Blueberry" data-i18n-crop="Blueberry">Blueberry</option>
+                        <option value="Raspberry" data-i18n-crop="Raspberry">Raspberry</option>
+                        <option value="Soybean" data-i18n-crop="Soybean">Soybean</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="explore-health" data-i18n="explore.healthLabel">Health Category</label>
+                    <select id="explore-health" class="form-control">
+                        <option value="ALL" data-i18n="explore.allRecords">All Records</option>
+                        <option value="DISEASED" data-i18n="explore.diseasesOnly">Diseases Only</option>
+                        <option value="HEALTHY" data-i18n="explore.healthyRef">Healthy Reference</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div id="explore-alert" style="display:none;" role="alert"></div>
+        <div id="explore-count" style="margin-bottom:1.1rem;font-size:0.92rem;color:var(--text-muted);font-weight:600;"></div>
+
+        <section id="explore-grid" class="grid-3"></section>
+    </main>
+
+    <!-- Disease Detail Modal -->
+    <div id="disease-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-disease-title">
+        <div class="modal-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem;">
+                <div>
+                    <span id="modal-crop-badge" class="crop-badge">Crop</span>
+                    <h2 id="modal-disease-title" style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;"></h2>
+                </div>
+                <button type="button" id="close-modal-btn" class="theme-toggle" aria-label="Close modal">
+                    <i data-lucide="x" width="18" height="18"></i>
+                </button>
+            </div>
+
+            <div style="display:grid;gap:1rem;">
+                <div>
+                    <h3 style="font-size:0.95rem;margin-bottom:0.25rem;color:var(--primary);" data-i18n="explore.modalOverview">Overview</h3>
+                    <p id="modal-description" class="card-text"></p>
+                </div>
+                <div>
+                    <h3 style="font-size:0.95rem;margin-bottom:0.25rem;color:var(--primary);" data-i18n="explore.modalSymptoms">Common Symptoms</h3>
+                    <p id="modal-symptoms" class="card-text"></p>
+                </div>
+                <div>
+                    <h3 style="font-size:0.95rem;margin-bottom:0.25rem;color:var(--primary);" data-i18n="explore.modalCauses">Possible Causes</h3>
+                    <p id="modal-causes" class="card-text"></p>
+                </div>
+                <div>
+                    <h3 style="font-size:0.95rem;margin-bottom:0.25rem;color:var(--primary);" data-i18n="explore.modalTreatment">Treatment Practices</h3>
+                    <p id="modal-treatment" class="card-text"></p>
+                </div>
+                <div>
+                    <h3 style="font-size:0.95rem;margin-bottom:0.25rem;color:var(--primary);" data-i18n="explore.modalPrevention">Prevention Techniques</h3>
+                    <p id="modal-prevention" class="card-text"></p>
+                </div>
+                <div>
+                    <h3 style="font-size:0.95rem;margin-bottom:0.25rem;color:var(--primary);" data-i18n="explore.modalExpert">When to Consult an Expert</h3>
+                    <p id="modal-expert" class="card-text"></p>
+                </div>
+            </div>
+
+            <div style="margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--border-glass);display:flex;justify-content:flex-end;gap:0.75rem;flex-wrap:wrap;">
+                <a href="detect.html" class="btn btn-primary btn-sm" data-i18n="explore.scanNow">Scan a Leaf Now</a>
+                <button type="button" id="modal-done-btn" class="btn btn-glass btn-sm" data-i18n="explore.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/i18n.js?v=20261215b"></script>
+    <script src="assets/js/common.js?v=20261215b"></script>
+    <script src="assets/js/explore.js?v=20261215b"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started / Account — AgriCare</title>
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container" style="padding-bottom:4rem;">
+        <section class="page-hero">
+            <span class="eyebrow">
+                <i data-lucide="user-check" width="14" height="14"></i>
+                <span data-i18n="auth.eyebrow">Optional Account Module</span>
+            </span>
+            <h1 data-i18n="auth.title">Sync Your Crop Scan History</h1>
+            <p data-i18n="auth.subtitle">AgriCare works immediately without signing in, or you can create an account to keep your scans linked across browser sessions.</p>
+        </section>
+
+        <div style="max-width:464px;margin-inline:auto;">
+            <div id="auth-alert" style="display:none;" role="alert"></div>
+
+            <!-- Signed-in Profile View -->
+            <section id="auth-profile-card" class="glass-card" style="display:none;padding:2.2rem;text-align:center;">
+                <div class="feature-icon" style="margin:0 auto 1rem;"><i data-lucide="shield-check" width="26" height="26"></i></div>
+                <h2 id="profile-name" style="margin-bottom:0.3rem;">—</h2>
+                <p id="profile-email" class="card-text" style="margin-bottom:0.75rem;">—</p>
+                <div style="display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;">
+                    <span id="profile-role" class="crop-badge">FARMER</span>
+                    <span id="profile-provider" class="crop-badge" style="display:none;">GOOGLE</span>
+                </div>
+                <div style="margin-top:1.75rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+                    <a href="detect.html" class="btn btn-primary btn-sm" data-i18n="auth.analyzeLeaf">Analyze a Leaf</a>
+                    <a href="history.html" class="btn btn-glass btn-sm" data-i18n="auth.myHistory">My Scan History</a>
+                    <button id="logout-btn" type="button" class="btn btn-danger btn-sm" data-i18n="auth.signOut">Sign Out</button>
+                </div>
+            </section>
+
+            <!-- Login / Register Card -->
+            <section id="auth-forms-card" class="glass-card" style="padding:2rem;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;padding:0.35rem;border-radius:14px;background:var(--bg-subtle);margin-bottom:1.5rem;">
+                    <button id="tab-login" type="button" class="btn btn-primary btn-sm" data-i18n="auth.signIn">Sign In</button>
+                    <button id="tab-register" type="button" class="btn btn-glass btn-sm" data-i18n="auth.createAccount">Create Account</button>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email" data-i18n="auth.emailLabel">Email</label>
+                        <input id="login-email" type="email" class="form-control" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password" data-i18n="auth.passwordLabel">Password</label>
+                        <input id="login-password" type="password" class="form-control" required minlength="6" data-i18n-placeholder="auth.passwordMin" placeholder="Minimum 6 characters">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="auth.signIn">Sign In</button>
+                </form>
+
+                <form id="register-form" style="display:none;">
+                    <div class="form-group">
+                        <label class="form-label" for="reg-name" data-i18n="auth.fullNameLabel">Full Name</label>
+                        <input id="reg-name" type="text" class="form-control" required minlength="2" data-i18n-placeholder="auth.fullNamePh" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reg-email" data-i18n="auth.emailLabel">Email</label>
+                        <input id="reg-email" type="email" class="form-control" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reg-role" data-i18n="auth.roleLabel">Role</label>
+                        <select id="reg-role" class="form-control">
+                            <option value="FARMER" data-i18n="auth.roleFarmer">Farmer / Grower</option>
+                            <option value="STUDENT" data-i18n="auth.roleStudent">Engineering / Agriculture Student</option>
+                            <option value="AGRONOMIST" data-i18n="auth.roleAgronomist">Agronomist / Researcher</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reg-password" data-i18n="auth.passwordLabel">Password</label>
+                        <input id="reg-password" type="password" class="form-control" required minlength="6" data-i18n-placeholder="auth.passwordRegPh" placeholder="At least 6 characters">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="auth.createAccount">Create Account</button>
+                </form>
+
+                <!-- Sign in with Google -->
+                <div class="auth-divider">
+                    <span data-i18n="auth.orDivider">OR</span>
+                </div>
+                <div id="google-auth-section" class="google-signin-wrapper">
+                    <div id="google-btn-container"></div>
+                    <button id="google-fallback-btn" type="button" class="btn btn-google-fallback" style="display:none;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.4 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-2H12z"/>
+                            <path fill="#34A853" d="M3.2 7.3l3.2 2.3C7.3 7.5 9.5 6 12 6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 8.1 2 4.8 4.2 3.2 7.3z"/>
+                            <path fill="#FBBC05" d="M12 22c2.6 0 4.9-.9 6.5-2.4l-3-2.5c-.8.6-1.9 1-3.5 1-2.7 0-5-1.8-5.8-4.3l-3.2 2.5C4.7 19.7 8.1 22 12 22z"/>
+                            <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.2-.2-2H12v3.9h5.5c-.3 1.4-1.1 2.5-2.2 3.2l3 2.5c1.8-1.7 3.3-4.3 3.3-7.6z"/>
+                        </svg>
+                        <span data-i18n="auth.googleBtn">Continue with Google</span>
+                    </button>
+                    <p id="google-setup-note" class="card-text" style="display:none;font-size:0.8rem;text-align:center;color:var(--text-muted);" data-i18n="auth.googleNotConfigured">
+                        Google Sign-In is ready once you add your Google OAuth Client ID to config/oauth.properties or AGRICARE_GOOGLE_CLIENT_ID.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/i18n.js?v=20261216b"></script>
+    <script src="assets/js/common.js?v=20261216b"></script>
+    <script src="assets/js/auth.js?v=20261216b"></script>
+</body>
+</html>

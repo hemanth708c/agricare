@@ -1,0 +1,26 @@
+# Build & IDE artifacts
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local tools & runtime storage
+.tools/
+uploads/
+logs/
+
+# Sensitive local configuration
+config/db.properties
+config/oauth.properties
+.env
+
+# Large ONNX binary model files (download via scripts/download-model.ps1)
+models/*.onnx
+models/*.onnx.data
+
+# OS files
+.DS_Store
+Thumbs.db

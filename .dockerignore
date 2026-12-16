@@ -1,0 +1,12 @@
+target/
+.tools/
+uploads/
+logs/
+config/db.properties
+config/oauth.properties
+.env
+models/*.onnx
+models/*.onnx.data
+.git/
+.idea/
+.vscode/

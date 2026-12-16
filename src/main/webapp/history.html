@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History — AgriCare</title>
+    <script>
+        (function(){var t=localStorage.getItem('agricare_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.backgroundColor=t==='dark'?'#08120D':'#F7FAF5';document.documentElement.style.colorScheme=t;})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261215b">
+</head>
+<body>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
+
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container" style="padding-bottom:4rem;">
+        <section class="page-hero">
+            <span class="eyebrow">
+                <i data-lucide="history" width="14" height="14"></i>
+                <span data-i18n="history.eyebrow">Private Session Archive</span>
+            </span>
+            <h1 data-i18n="history.title">Scan History</h1>
+            <p data-i18n="history.subtitle">Review, filter, sort, or delete your previously analyzed plant leaf photographs stored securely in MySQL.</p>
+        </section>
+
+        <!-- Controls -->
+        <section class="glass-card" style="padding:1.4rem;margin-bottom:1.75rem;">
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:1rem;align-items:end;">
+                <div>
+                    <label class="form-label" for="history-search" data-i18n="history.searchLabel">Search Disease</label>
+                    <input id="history-search" type="search" class="form-control" data-i18n-placeholder="history.searchPlaceholder" placeholder="Search by disease or crop...">
+                </div>
+                <div>
+                    <label class="form-label" for="history-crop" data-i18n="history.cropLabel">Filter by Crop</label>
+                    <select id="history-crop" class="form-control">
+                        <option value="ALL" data-i18n="explore.allCrops">All Crops</option>
+                        <option value="Tomato" data-i18n-crop="Tomato">Tomato</option>
+                        <option value="Potato" data-i18n-crop="Potato">Potato</option>
+                        <option value="Apple" data-i18n-crop="Apple">Apple</option>
+                        <option value="Grape" data-i18n-crop="Grape">Grape</option>
+                        <option value="Corn" data-i18n-crop="Corn">Corn</option>
+                        <option value="Pepper" data-i18n-crop="Pepper">Pepper</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="history-sort" data-i18n="history.sortLabel">Sort Order</label>
+                    <select id="history-sort" class="form-control">
+                        <option value="newest" data-i18n="history.sortNewest">Newest First</option>
+                        <option value="oldest" data-i18n="history.sortOldest">Oldest First</option>
+                        <option value="confidence_desc" data-i18n="history.sortConfDesc">Highest Confidence</option>
+                        <option value="confidence_asc" data-i18n="history.sortConfAsc">Lowest Confidence</option>
+                    </select>
+                </div>
+                <div style="display:flex;gap:0.45rem;">
+                    <button type="button" id="view-grid-btn" class="btn btn-glass btn-sm" aria-label="Grid View">
+                        <i data-lucide="layout-grid" width="16" height="16"></i>
+                    </button>
+                    <button type="button" id="view-table-btn" class="btn btn-primary btn-sm" aria-label="Table View">
+                        <i data-lucide="table-2" width="16" height="16"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div id="history-alert" style="display:none;" role="alert"></div>
+
+        <section id="history-container"></section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/i18n.js?v=20261215b"></script>
+    <script src="assets/js/common.js?v=20261215b"></script>
+    <script src="assets/js/history.js?v=20261215b"></script>
+</body>
+</html>

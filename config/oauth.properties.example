@@ -1,0 +1,6 @@
+# Copy this file to config/oauth.properties (or set AGRICARE_GOOGLE_CLIENT_ID)
+# Create a Web Application OAuth 2.0 Client ID at:
+#   https://console.cloud.google.com/apis/credentials
+# Add your app origin (e.g. http://localhost:8080) to "Authorized JavaScript origins".
+
+google.clientId=846224701743-jbv1c50h8s4je21ffabcbuj6t7cvtf0b.apps.googleusercontent.com
