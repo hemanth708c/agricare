@@ -4,6 +4,7 @@ WORKDIR /app
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src ./src
+COPY database ./database
 RUN mvn -B -DskipTests package
 
 # Stage 2: Apache Tomcat 10.1 Runtime + Pretrained PlantVillage ONNX Model
