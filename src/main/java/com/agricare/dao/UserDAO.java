@@ -98,6 +98,11 @@ public class UserDAO {
     }
 
     public User upsertGoogleUser(String fullName, String email, String googleSub) throws SQLException {
+        String safeName = fullName != null && !fullName.isBlank() ? fullName.trim() : "Google User";
+        if (safeName.length() > 120) {
+            safeName = safeName.substring(0, 120);
+        }
+
         Optional<User> bySub = findByGoogleSub(googleSub);
         if (bySub.isPresent()) {
             return bySub.get();
@@ -110,7 +115,7 @@ public class UserDAO {
             try (Connection conn = DBConnection.getConnection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, googleSub);
-                ps.setString(2, fullName);
+                ps.setString(2, safeName);
                 ps.setLong(3, existing.getId());
                 ps.executeUpdate();
             }
@@ -119,7 +124,7 @@ public class UserDAO {
         }
 
         User created = new User();
-        created.setFullName(fullName);
+        created.setFullName(safeName);
         created.setEmail(email);
         created.setPasswordHash(null);
         created.setAuthProvider("GOOGLE");

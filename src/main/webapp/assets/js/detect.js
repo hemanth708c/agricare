@@ -248,7 +248,7 @@
     async function checkModelStatus(labelEl) {
         if (!labelEl) return;
         try {
-            const res = await fetch('api/health', { credentials: 'same-origin' });
+            const res = await fetch('api/stats', { credentials: 'same-origin' });
             const json = await res.json();
             if (json.success && json.data) {
                 lastHealthData = json.data;

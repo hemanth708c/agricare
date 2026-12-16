@@ -16,7 +16,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Exposes live system health, ONNX model readiness, database status, and genuine application statistics.
+ * Exposes component health (/api/health) and frontend telemetry (/api/stats).
+ * /api/health returns HTTP 503 with status="DEGRADED" when the database or ONNX
+ * model is unavailable so missing dependencies are never reported as healthy.
  */
 @WebServlet(name = "HealthServlet", urlPatterns = {"/api/health", "/api/stats"})
 public class HealthServlet extends HttpServlet {
@@ -27,6 +29,7 @@ public class HealthServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         DiseaseDetectionService ml = DiseaseDetectionService.getInstance();
+        boolean isHealthEndpoint = "/api/health".equals(req.getServletPath());
 
         boolean dbAvailable = DBConnection.isDatabaseAvailable();
         int totalDiseases = 0;
@@ -43,8 +46,12 @@ public class HealthServlet extends HttpServlet {
             }
         }
 
+        boolean allHealthy = dbAvailable && ml.isModelLoaded();
+        String appStatus = allHealthy ? "UP" : "DEGRADED";
+
         Map<String, Object> data = new LinkedHashMap<>();
-        data.put("status", "UP");
+        data.put("status", appStatus);
+        data.put("healthy", allHealthy);
         data.put("modelLoaded", ml.isModelLoaded());
         data.put("modelStatus", ml.getModelStatusMessage());
         data.put("modelClasses", ml.getClassCount());
@@ -56,6 +63,13 @@ public class HealthServlet extends HttpServlet {
         data.put("totalScans", totalScans);
         data.put("primaryCropsCount", 6);
 
-        JsonUtil.writeSuccess(resp, data);
+        Map<String, Object> envelope = new LinkedHashMap<>();
+        envelope.put("success", isHealthEndpoint ? allHealthy : true);
+        envelope.put("data", data);
+
+        int statusCode = (isHealthEndpoint && !allHealthy)
+                ? HttpServletResponse.SC_SERVICE_UNAVAILABLE
+                : HttpServletResponse.SC_OK;
+        JsonUtil.writeJson(resp, statusCode, envelope);
     }
 }

@@ -2,6 +2,7 @@ package com.agricare.controller;
 
 import com.agricare.service.DiseaseDetectionService;
 import com.agricare.util.DBConnection;
+import com.agricare.util.DatabaseInitializer;
 import com.agricare.util.OAuthConfig;
 import com.mysql.cj.jdbc.AbandonedConnectionCleanupThread;
 import jakarta.servlet.ServletContext;
@@ -40,6 +41,7 @@ public class AppContextListener implements ServletContextListener {
         }
         ImageIO.scanForPlugins();
         DiseaseDetectionService.getInstance();
+        DatabaseInitializer.ensureSchemaInitialized();
     }
 
     @Override

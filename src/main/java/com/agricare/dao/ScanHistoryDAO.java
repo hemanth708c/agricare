@@ -81,11 +81,11 @@ public class ScanHistoryDAO {
 
         List<Object> params = new ArrayList<>();
         if (userId != null) {
-            sql.append(" user_id = ? OR session_token = ? ");
+            sql.append(" user_id = ? OR (user_id IS NULL AND session_token = ?) ");
             params.add(userId);
             params.add(sessionToken);
         } else {
-            sql.append(" session_token = ? ");
+            sql.append(" user_id IS NULL AND session_token = ? ");
             params.add(sessionToken);
         }
         sql.append(") ");
@@ -138,9 +138,9 @@ public class ScanHistoryDAO {
                 WHERE id = ? AND (
                 """);
         if (userId != null) {
-            sql.append(" user_id = ? OR session_token = ? ) ");
+            sql.append(" user_id = ? OR (user_id IS NULL AND session_token = ?) ) ");
         } else {
-            sql.append(" session_token = ? ) ");
+            sql.append(" user_id IS NULL AND session_token = ? ) ");
         }
 
         try (Connection conn = DBConnection.getConnection();
@@ -171,9 +171,9 @@ public class ScanHistoryDAO {
                 WHERE image_filename = ? AND (
                 """);
         if (userId != null) {
-            sql.append(" user_id = ? OR session_token = ? ) ");
+            sql.append(" user_id = ? OR (user_id IS NULL AND session_token = ?) ) ");
         } else {
-            sql.append(" session_token = ? ) ");
+            sql.append(" user_id IS NULL AND session_token = ? ) ");
         }
 
         try (Connection conn = DBConnection.getConnection();
@@ -197,9 +197,9 @@ public class ScanHistoryDAO {
     public boolean deleteForOwner(long id, String sessionToken, Long userId) throws SQLException {
         StringBuilder sql = new StringBuilder("DELETE FROM scan_history WHERE id = ? AND (");
         if (userId != null) {
-            sql.append(" user_id = ? OR session_token = ? ) ");
+            sql.append(" user_id = ? OR (user_id IS NULL AND session_token = ?) ) ");
         } else {
-            sql.append(" session_token = ? ) ");
+            sql.append(" user_id IS NULL AND session_token = ? ) ");
         }
 
         try (Connection conn = DBConnection.getConnection();

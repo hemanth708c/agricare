@@ -19,9 +19,10 @@ AgriCare includes a production `Dockerfile` (multi-stage Maven + Apache Tomcat 1
    ```
 2. In the [Render Dashboard](https://dashboard.render.com/), click **New + -> Blueprint** (or **New + -> Web Service** -> select your GitHub repo and **Docker** runtime).
 3. Set the required Environment Variables in Render:
-   - `AGRICARE_DB_URL`: `jdbc:mysql://<host>:<port>/agricare?sslMode=REQUIRED&serverTimezone=UTC`
+   - `AGRICARE_DB_URL`: `jdbc:mysql://<host>:<port>/<db-name>?sslMode=REQUIRED&serverTimezone=UTC`
    - `AGRICARE_DB_USER`: `<your-db-user>`
    - `AGRICARE_DB_PASSWORD`: `<your-db-password>`
    - `AGRICARE_GOOGLE_CLIENT_ID`: `<your-google-client-id>.apps.googleusercontent.com`
-4. Deploy and wait for `/api/health` to report `"status": "UP"`, `"modelLoaded": true`, and `"databaseConnected": true`.
-5. Copy your live Render URL (e.g., `https://agricare.onrender.com`) and add it to **Authorized JavaScript origins** on your Google Cloud OAuth 2.0 Client ID so **Sign in with Google** works on your live domain.
+   *(Note: On startup, `DatabaseInitializer` automatically creates missing tables and seeds the 38 PlantVillage diseases inside your target MySQL database idempotently if empty, without modifying existing rows.)*
+4. Deploy and verify `/api/health` returns HTTP `200` with `"status": "UP"`, `"modelLoaded": true`, and `"databaseConnected": true` (`/api/health` returns `503 DEGRADED` whenever DB or ML model is unavailable).
+5. Copy your live Render URL (e.g., `https://agricare-fzfo.onrender.com`) and add it to **Authorized JavaScript origins** on your Google Cloud OAuth 2.0 Client ID so **Sign in with Google** works on your live domain.
