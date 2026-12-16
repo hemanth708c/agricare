@@ -30,11 +30,14 @@ public final class DatabaseInitializer {
     public static boolean ensureSchemaInitialized() {
         try (Connection conn = DBConnection.getConnection()) {
             if (conn == null || !conn.isValid(3)) {
+                System.err.println("[AgriCare] Database schema check skipped: connection invalid.");
                 return false;
             }
             ensureSchemaInitialized(conn);
+            System.out.println("[AgriCare] Database schema verified/initialized.");
             return true;
-        } catch (SQLException | IOException e) {
+        } catch (Exception e) {
+            System.err.println("[AgriCare] Database schema check deferred: " + e.getMessage());
             return false;
         }
     }

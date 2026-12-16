@@ -29,6 +29,8 @@ import java.util.List;
 @WebListener
 public class AppContextListener implements ServletContextListener {
 
+    private volatile Thread dbInitThread;
+
     @Override
     public void contextInitialized(ServletContextEvent sce) {
         ServletContext ctx = sce.getServletContext();
@@ -39,13 +41,25 @@ public class AppContextListener implements ServletContextListener {
             OAuthConfig.setBaseDir(webRoot.toString());
             DiseaseDetectionService.configureBaseDir(webRoot.toString());
         }
-        ImageIO.scanForPlugins();
-        DiseaseDetectionService.getInstance();
-        DatabaseInitializer.ensureSchemaInitialized();
+        try {
+            ImageIO.scanForPlugins();
+            DiseaseDetectionService.getInstance();
+        } catch (Throwable t) {
+            System.err.println("[AgriCare] Non-fatal ML initialization warning: " + t.getMessage());
+        }
+
+        // Run schema check asynchronously so Tomcat binds $PORT immediately without waiting on remote DB latency
+        Thread initThread = new Thread(DatabaseInitializer::ensureSchemaInitialized, "agricare-db-init");
+        initThread.setDaemon(true);
+        this.dbInitThread = initThread;
+        initThread.start();
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
+        if (dbInitThread != null && dbInitThread.isAlive()) {
+            dbInitThread.interrupt();
+        }
         DiseaseDetectionService.getInstance().close();
 
         // Deregister ImageIO plugins loaded by this webapp classloader

@@ -48,7 +48,13 @@ public final class DBConnection {
             throw new SQLException("JDBC driver not found on classpath.", e);
         }
 
-        return DriverManager.getConnection(config.url, config.user, config.password);
+        DriverManager.setLoginTimeout(5);
+        try {
+            return DriverManager.getConnection(config.url, config.user, config.password);
+        } catch (SQLException e) {
+            System.err.println("[AgriCare] MySQL connection failed: " + sanitizeMessage(e.getMessage()));
+            throw e;
+        }
     }
 
     public static boolean isDatabaseAvailable() {
@@ -112,8 +118,20 @@ public final class DBConnection {
             rawUser = "agricare_app";
         }
 
-        if (rawUrl != null && rawUrl.startsWith("jdbc:mysql:") && !rawUrl.contains("serverTimezone=")) {
-            rawUrl += (rawUrl.contains("?") ? "&" : "?") + "serverTimezone=UTC";
+        if (rawUrl != null && rawUrl.startsWith("jdbc:mysql:")) {
+            rawUrl = rawUrl.replace("ssl-mode=", "sslMode=");
+            if (cloudRuntime && !rawUrl.contains("sslMode=") && !rawUrl.contains("useSSL=")) {
+                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "sslMode=REQUIRED";
+            }
+            if (!rawUrl.contains("serverTimezone=")) {
+                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "serverTimezone=UTC";
+            }
+            if (!rawUrl.contains("connectTimeout=")) {
+                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "connectTimeout=5000";
+            }
+            if (!rawUrl.contains("socketTimeout=")) {
+                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "socketTimeout=15000";
+            }
         }
 
         return new DbConfig(rawUrl, rawUser, rawPassword != null ? rawPassword : "");
