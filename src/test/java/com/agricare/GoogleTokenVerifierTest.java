@@ -151,6 +151,13 @@ class GoogleTokenVerifierTest {
         return signingInput + "." + enc.encodeToString(sig.sign());
     }
 
+    @Test
+    void rejectsMalformedJwtPayloadCleanly() {
+        GoogleTokenVerifier verifier = new GoogleTokenVerifier(() -> jwksJson);
+        assertThrows(IllegalArgumentException.class,
+                () -> verifier.verify("invalid.jwt.token", CLIENT_ID));
+    }
+
     private static String unsignedBigIntB64(BigInteger val) {
         byte[] bytes = val.toByteArray();
         if (bytes.length > 1 && bytes[0] == 0) {

@@ -201,8 +201,12 @@ public class GoogleTokenVerifier {
     }
 
     private static JsonObject parseJsonPart(String b64Url) {
-        byte[] decoded = Base64.getUrlDecoder().decode(b64Url);
-        return JsonParser.parseString(new String(decoded, StandardCharsets.UTF_8)).getAsJsonObject();
+        try {
+            byte[] decoded = Base64.getUrlDecoder().decode(b64Url);
+            return JsonParser.parseString(new String(decoded, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (RuntimeException ex) {
+            throw new IllegalArgumentException("Malformed Google ID token payload.");
+        }
     }
 
     private static String str(JsonObject obj, String key) {
