@@ -68,7 +68,7 @@ class ConfigAndSecurityTest {
         assertTrue(url.startsWith("jdbc:mysql://db.aivencloud.com:21895/defaultdb"));
         assertTrue(url.contains("sslMode=REQUIRED"));
         assertTrue(url.contains("serverTimezone=UTC"));
-        assertTrue(url.contains("connectTimeout=3000"));
+        assertTrue(url.contains("connectTimeout=8000"));
         assertEquals("avnadmin", userField.get(cfg));
         assertEquals("topsecret", passField.get(cfg));
 
@@ -76,7 +76,7 @@ class ConfigAndSecurityTest {
         var cfg2 = method.invoke(null);
         String url2 = (String) urlField.get(cfg2);
         assertTrue(url2.contains("sslMode=REQUIRED"));
-        assertTrue(url2.contains("connectTimeout=3000"));
+        assertTrue(url2.contains("connectTimeout=8000"));
         assertTrue(url2.contains("serverTimezone=UTC"));
     }
 

@@ -2,6 +2,7 @@ package com.agricare.controller;
 
 import com.agricare.service.DiseaseDetectionService;
 import com.agricare.util.DBConnection;
+import com.agricare.util.DatabaseInitializer;
 import com.agricare.util.JsonUtil;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -76,6 +77,12 @@ public class HealthServlet extends HttpServlet {
         try (Connection conn = DBConnection.getConnection()) {
             if (conn == null || !conn.isValid(2)) {
                 return new DbSnapshot(false, "Disconnected: Database connection check returned invalid.", 0, 0, 0);
+            }
+            if (!DatabaseInitializer.isSchemaVerified()) {
+                try {
+                    DatabaseInitializer.ensureSchemaInitialized(conn);
+                } catch (IOException ignored) {
+                }
             }
             String status = "Connected (" + conn.getMetaData().getDatabaseProductName() + " "
                     + conn.getMetaData().getDatabaseProductVersion() + ")";

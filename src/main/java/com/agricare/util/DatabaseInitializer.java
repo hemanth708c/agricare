@@ -24,10 +24,19 @@ import java.util.stream.Collectors;
  */
 public final class DatabaseInitializer {
 
+    private static volatile boolean schemaVerified = false;
+
     private DatabaseInitializer() {
     }
 
+    public static boolean isSchemaVerified() {
+        return schemaVerified;
+    }
+
     public static boolean ensureSchemaInitialized() {
+        if (schemaVerified) {
+            return true;
+        }
         try (Connection conn = DBConnection.getConnection()) {
             if (conn == null || !conn.isValid(3)) {
                 System.err.println("[AgriCare] Database schema check skipped: connection invalid.");
@@ -42,7 +51,7 @@ public final class DatabaseInitializer {
         }
     }
 
-    public static void ensureSchemaInitialized(Connection conn) throws SQLException, IOException {
+    public static synchronized void ensureSchemaInitialized(Connection conn) throws SQLException, IOException {
         boolean hasUsers = tableExists(conn, "users");
         boolean hasDiseases = tableExists(conn, "diseases");
         boolean hasScans = tableExists(conn, "scan_history");
@@ -56,6 +65,7 @@ public final class DatabaseInitializer {
         } else {
             ensureGoogleColumns(conn);
         }
+        schemaVerified = true;
     }
 
     private static void executeIdempotentSchema(Connection conn, String rawSql) throws SQLException {

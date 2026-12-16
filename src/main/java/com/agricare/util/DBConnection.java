@@ -48,7 +48,7 @@ public final class DBConnection {
             throw new SQLException("JDBC driver not found on classpath.", e);
         }
 
-        DriverManager.setLoginTimeout(3);
+        DriverManager.setLoginTimeout(8);
         try {
             return DriverManager.getConnection(config.url, config.user, config.password);
         } catch (SQLException e) {
@@ -127,10 +127,10 @@ public final class DBConnection {
                 rawUrl += (rawUrl.contains("?") ? "&" : "?") + "serverTimezone=UTC";
             }
             if (!rawUrl.contains("connectTimeout=")) {
-                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "connectTimeout=3000";
+                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "connectTimeout=8000";
             }
             if (!rawUrl.contains("socketTimeout=")) {
-                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "socketTimeout=8000";
+                rawUrl += (rawUrl.contains("?") ? "&" : "?") + "socketTimeout=15000";
             }
         }
 

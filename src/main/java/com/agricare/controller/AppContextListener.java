@@ -48,8 +48,20 @@ public class AppContextListener implements ServletContextListener {
             System.err.println("[AgriCare] Non-fatal ML initialization warning: " + t.getMessage());
         }
 
-        // Run schema check asynchronously so Tomcat binds $PORT immediately without waiting on remote DB latency
-        Thread initThread = new Thread(DatabaseInitializer::ensureSchemaInitialized, "agricare-db-init");
+        // Run schema check asynchronously with brief retries so Tomcat binds $PORT immediately
+        Thread initThread = new Thread(() -> {
+            for (int attempt = 1; attempt <= 3; attempt++) {
+                if (DatabaseInitializer.ensureSchemaInitialized()) {
+                    return;
+                }
+                try {
+                    Thread.sleep(5000L);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
+        }, "agricare-db-init");
         initThread.setDaemon(true);
         this.dbInitThread = initThread;
         initThread.start();
