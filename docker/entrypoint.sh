@@ -4,11 +4,13 @@ set -euo pipefail
 LISTEN_PORT="${PORT:-8080}"
 SERVER_XML="/usr/local/tomcat/conf/server.xml"
 
-# Ensure Tomcat's HTTP/1.1 connector binds 0.0.0.0:${PORT} (idempotent across restarts)
-if grep -q 'address="' "${SERVER_XML}"; then
-    sed -i -E "s|<Connector port=\"[0-9]+\" address=\"[^\"]+\"|<Connector port=\"${LISTEN_PORT}\" address=\"0.0.0.0\"|g" "${SERVER_XML}"
-else
-    sed -i -E "s|<Connector port=\"[0-9]+\" protocol=\"HTTP/1.1\"|<Connector port=\"${LISTEN_PORT}\" address=\"0.0.0.0\" protocol=\"HTTP/1.1\"|g" "${SERVER_XML}"
+# Ensure Tomcat's HTTP/1.1 connector binds 0.0.0.0:${PORT} (idempotent across restarts;
+# avoids matching commented-out connectors such as AJP address="::1").
+sed -i -E "s|<Connector port=\"[0-9]+\"([[:space:]]+address=\"[^\"]+\")?[[:space:]]+protocol=\"HTTP/1.1\"|<Connector port=\"${LISTEN_PORT}\" address=\"0.0.0.0\" protocol=\"HTTP/1.1\"|g" "${SERVER_XML}"
+
+if ! grep -q "<Connector port=\"${LISTEN_PORT}\" address=\"0.0.0.0\" protocol=\"HTTP/1.1\"" "${SERVER_XML}"; then
+    echo "[AgriCare] ERROR: Failed to configure Tomcat HTTP connector on 0.0.0.0:${LISTEN_PORT}" >&2
+    exit 1
 fi
 
 mkdir -p "${AGRICARE_UPLOAD_DIR:-/tmp/agricare-uploads}"
