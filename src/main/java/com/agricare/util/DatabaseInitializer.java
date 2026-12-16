@@ -59,16 +59,21 @@ public final class DatabaseInitializer {
 
         if (!hasUsers || !hasDiseases || !hasScans || !hasContacts) {
             String sql = loadSchemaSql();
+            int executed = 0;
             if (sql != null && !sql.isBlank()) {
-                executeIdempotentSchema(conn, sql);
+                executed = executeIdempotentSchema(conn, sql);
             }
+            System.out.println("[AgriCare] Schema init ran: catalog=" + conn.getCatalog()
+                    + " before=[u=" + hasUsers + ",d=" + hasDiseases + ",s=" + hasScans + ",c=" + hasContacts + "]"
+                    + " sqlLen=" + (sql != null ? sql.length() : -1) + " executed=" + executed);
         } else {
             ensureGoogleColumns(conn);
         }
-        schemaVerified = true;
+        schemaVerified = tableExists(conn, "diseases") && tableExists(conn, "users")
+                && tableExists(conn, "scan_history") && tableExists(conn, "contact_messages");
     }
 
-    private static void executeIdempotentSchema(Connection conn, String rawSql) throws SQLException {
+    private static int executeIdempotentSchema(Connection conn, String rawSql) throws SQLException {
         String cleaned = rawSql
                 .replaceAll("(?m)^--.*$", "")
                 .replaceAll("(?i)CREATE\\s+DATABASE[^;]*;", "")
@@ -82,6 +87,7 @@ public final class DatabaseInitializer {
                     .replaceAll("(?i)INSERT IGNORE INTO diseases", "INSERT INTO diseases");
         }
 
+        int executed = 0;
         try (Statement stmt = conn.createStatement()) {
             for (String statement : cleaned.split(";\\s*(?:\\r?\\n|$)")) {
                 String trimmed = statement.trim();
@@ -90,6 +96,7 @@ public final class DatabaseInitializer {
                 }
                 try {
                     stmt.execute(trimmed);
+                    executed++;
                 } catch (SQLException ex) {
                     // Ignore duplicate index / duplicate key on repeatable runs
                     int code = ex.getErrorCode();
@@ -102,6 +109,7 @@ public final class DatabaseInitializer {
                 }
             }
         }
+        return executed;
     }
 
     private static void ensureGoogleColumns(Connection conn) throws SQLException {
@@ -122,16 +130,12 @@ public final class DatabaseInitializer {
         }
     }
 
-    private static boolean tableExists(Connection conn, String tableName) throws SQLException {
-        DatabaseMetaData meta = conn.getMetaData();
-        String catalog = conn.getCatalog();
-        try (ResultSet rs = meta.getTables(catalog, null, tableName, new String[]{"TABLE"})) {
-            if (rs.next()) {
-                return true;
-            }
-        }
-        try (ResultSet rs = meta.getTables(catalog, null, tableName.toUpperCase(), new String[]{"TABLE"})) {
-            return rs.next();
+    private static boolean tableExists(Connection conn, String tableName) {
+        try (Statement stmt = conn.createStatement()) {
+            stmt.executeQuery("SELECT 1 FROM " + tableName + " LIMIT 1").close();
+            return true;
+        } catch (SQLException e) {
+            return false;
         }
     }
 
