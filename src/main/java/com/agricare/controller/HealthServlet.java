@@ -1,7 +1,5 @@
 package com.agricare.controller;
 
-import com.agricare.dao.DiseaseDAO;
-import com.agricare.dao.ScanHistoryDAO;
 import com.agricare.service.DiseaseDetectionService;
 import com.agricare.util.DBConnection;
 import com.agricare.util.JsonUtil;
@@ -11,6 +9,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -23,30 +24,17 @@ import java.util.Map;
 @WebServlet(name = "HealthServlet", urlPatterns = {"/api/health", "/api/stats"})
 public class HealthServlet extends HttpServlet {
 
-    private final DiseaseDAO diseaseDAO = new DiseaseDAO();
-    private final ScanHistoryDAO historyDAO = new ScanHistoryDAO();
+    private static final long STATS_CACHE_TTL_MS = 15_000L;
+    private volatile CachedDbStats cachedStats;
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         DiseaseDetectionService ml = DiseaseDetectionService.getInstance();
         boolean isHealthEndpoint = "/api/health".equals(req.getServletPath());
 
-        boolean dbAvailable = DBConnection.isDatabaseAvailable();
-        int totalDiseases = 0;
-        int supportedCrops = 0;
-        int totalScans = 0;
+        DbSnapshot db = isHealthEndpoint ? queryDbFresh() : getCachedOrQueryDb();
 
-        if (dbAvailable) {
-            try {
-                totalDiseases = diseaseDAO.countAll();
-                supportedCrops = diseaseDAO.countDistinctCrops();
-                totalScans = historyDAO.countAllScans();
-            } catch (SQLException ignored) {
-                dbAvailable = false;
-            }
-        }
-
-        boolean allHealthy = dbAvailable && ml.isModelLoaded();
+        boolean allHealthy = db.connected && ml.isModelLoaded();
         String appStatus = allHealthy ? "UP" : "DEGRADED";
 
         Map<String, Object> data = new LinkedHashMap<>();
@@ -56,11 +44,11 @@ public class HealthServlet extends HttpServlet {
         data.put("modelStatus", ml.getModelStatusMessage());
         data.put("modelClasses", ml.getClassCount());
         data.put("modelSource", "onnx-community/mobilenet_v2_1.0_224-plant-disease-identification-ONNX");
-        data.put("databaseConnected", dbAvailable);
-        data.put("databaseStatus", DBConnection.getDiagnosticStatus());
-        data.put("totalDiseases", totalDiseases);
-        data.put("supportedCrops", supportedCrops);
-        data.put("totalScans", totalScans);
+        data.put("databaseConnected", db.connected);
+        data.put("databaseStatus", db.statusMessage);
+        data.put("totalDiseases", db.totalDiseases);
+        data.put("supportedCrops", db.supportedCrops);
+        data.put("totalScans", db.totalScans);
         data.put("primaryCropsCount", 6);
 
         Map<String, Object> envelope = new LinkedHashMap<>();
@@ -71,5 +59,72 @@ public class HealthServlet extends HttpServlet {
                 ? HttpServletResponse.SC_SERVICE_UNAVAILABLE
                 : HttpServletResponse.SC_OK;
         JsonUtil.writeJson(resp, statusCode, envelope);
+    }
+
+    private DbSnapshot getCachedOrQueryDb() {
+        CachedDbStats current = this.cachedStats;
+        long now = System.currentTimeMillis();
+        if (current != null && (now - current.timestampMs) < STATS_CACHE_TTL_MS) {
+            return current.snapshot;
+        }
+        DbSnapshot fresh = queryDbFresh();
+        this.cachedStats = new CachedDbStats(now, fresh);
+        return fresh;
+    }
+
+    private DbSnapshot queryDbFresh() {
+        try (Connection conn = DBConnection.getConnection()) {
+            if (conn == null || !conn.isValid(2)) {
+                return new DbSnapshot(false, "Disconnected: Database connection check returned invalid.", 0, 0, 0);
+            }
+            String status = "Connected (" + conn.getMetaData().getDatabaseProductName() + " "
+                    + conn.getMetaData().getDatabaseProductVersion() + ")";
+            int totalDiseases = queryScalarInt(conn, "SELECT COUNT(*) FROM diseases");
+            int supportedCrops = queryScalarInt(conn, "SELECT COUNT(DISTINCT crop_name) FROM diseases");
+            int totalScans = queryScalarInt(conn, "SELECT COUNT(*) FROM scan_history");
+            return new DbSnapshot(true, status, totalDiseases, supportedCrops, totalScans);
+        } catch (SQLException e) {
+            String msg = e.getMessage();
+            if (msg == null || msg.isBlank()) {
+                msg = "Database connection failed.";
+            } else {
+                int nl = msg.indexOf('\n');
+                msg = nl > 0 ? msg.substring(0, nl).trim() : msg.trim();
+            }
+            return new DbSnapshot(false, "Disconnected: " + msg, 0, 0, 0);
+        }
+    }
+
+    private int queryScalarInt(Connection conn, String sql) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        }
+    }
+
+    private static final class DbSnapshot {
+        final boolean connected;
+        final String statusMessage;
+        final int totalDiseases;
+        final int supportedCrops;
+        final int totalScans;
+
+        DbSnapshot(boolean connected, String statusMessage, int totalDiseases, int supportedCrops, int totalScans) {
+            this.connected = connected;
+            this.statusMessage = statusMessage;
+            this.totalDiseases = totalDiseases;
+            this.supportedCrops = supportedCrops;
+            this.totalScans = totalScans;
+        }
+    }
+
+    private static final class CachedDbStats {
+        final long timestampMs;
+        final DbSnapshot snapshot;
+
+        CachedDbStats(long timestampMs, DbSnapshot snapshot) {
+            this.timestampMs = timestampMs;
+            this.snapshot = snapshot;
+        }
     }
 }

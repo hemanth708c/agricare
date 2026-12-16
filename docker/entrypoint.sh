@@ -4,6 +4,9 @@ set -euo pipefail
 LISTEN_PORT="${PORT:-8080}"
 SERVER_XML="/usr/local/tomcat/conf/server.xml"
 
+# Disable Tomcat's unused 8005 TCP shutdown listener so Render only sees 0.0.0.0:${LISTEN_PORT}
+sed -i -E 's|<Server port="[0-9-]+" shutdown="SHUTDOWN">|<Server port="-1" shutdown="SHUTDOWN">|g' "${SERVER_XML}"
+
 # Ensure Tomcat's HTTP/1.1 connector binds 0.0.0.0:${PORT} (idempotent across restarts;
 # avoids matching commented-out connectors such as AJP address="::1").
 sed -i -E "s|<Connector port=\"[0-9]+\"([[:space:]]+address=\"[^\"]+\")?[[:space:]]+protocol=\"HTTP/1.1\"|<Connector port=\"${LISTEN_PORT}\" address=\"0.0.0.0\" protocol=\"HTTP/1.1\"|g" "${SERVER_XML}"
